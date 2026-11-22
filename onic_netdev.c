@@ -1179,10 +1179,13 @@ netdev_tx_t onic_xmit_frame(struct sk_buff *skb, struct net_device *dev)
 		printk(KERN_INFO "UDP checksum: %d", checksum);
 	}
 
+	/* Ethernet padding: Disabled as quic_accel does it in hardware.
+
 	rv = skb_put_padto(skb, ETH_ZLEN);
 
 	if (rv < 0)
 		netdev_err(dev, "skb_put_padto failed, err = %d", rv);
+	*/
 
 	dma_addr = dma_map_single(&priv->pdev->dev, skb->data, skb->len,
 				  DMA_TO_DEVICE);
