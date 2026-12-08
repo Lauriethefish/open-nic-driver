@@ -1171,12 +1171,12 @@ netdev_tx_t onic_xmit_frame(struct sk_buff *skb, struct net_device *dev)
 	}
 
 	u8 protocol = header[9];
-	printk(KERN_INFO "Protocol: %x", protocol);
+	//printk(KERN_INFO "Protocol: %x", protocol);
 	
 	if(protocol == 0x11) {
 		u16* transport_header = (u16*) skb_transport_header(skb);
 		u16 checksum = transport_header[3];
-		printk(KERN_INFO "UDP checksum: %d", checksum);
+		//printk(KERN_INFO "UDP checksum: %d", checksum);
 	}
 
 	/* Ethernet padding: Disabled as quic_accel does it in hardware.
@@ -1226,7 +1226,7 @@ netdev_tx_t onic_xmit_frame(struct sk_buff *skb, struct net_device *dev)
 		onic_set_tx_head(priv->hw.qdma, qid, ring->next_to_use);
 	}
 
-	printk(KERN_INFO "TX OK to NF\n");
+	//printk(KERN_INFO "TX OK to NF\n");
 	return NETDEV_TX_OK;
 }
 
