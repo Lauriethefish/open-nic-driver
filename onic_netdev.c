@@ -1179,6 +1179,8 @@ netdev_tx_t onic_xmit_frame(struct sk_buff *skb, struct net_device *dev)
 		//printk(KERN_INFO "UDP checksum: %d", checksum);
 	}
 
+	print_raw_data(skb->data, skb->len);
+
 	/* Ethernet padding: Disabled as quic_accel does it in hardware.
 
 	rv = skb_put_padto(skb, ETH_ZLEN);
