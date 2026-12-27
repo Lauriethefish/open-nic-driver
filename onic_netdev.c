@@ -1163,23 +1163,13 @@ netdev_tx_t onic_xmit_frame(struct sk_buff *skb, struct net_device *dev)
 		return NETDEV_TX_BUSY;
 	}
 
-	/* minimum Ethernet packet length is 60 */
-	/* Would be good to log the checksum here and verify it is unset */
-	u8* header = skb_mac_header(skb);
-	for(int i = 0; i < 42; i++) {
-		//printk(KERN_INFO "header[%d]: %x", i, header[i]);
+	pr_info("Transmitting packet:\n");
+	for(int i = 0; i < skb->len; i++) {
+		pr_info("Offset %04x: %02x\n", i, skb->data[i]);
 	}
 
-	u8 protocol = header[9];
-	//printk(KERN_INFO "Protocol: %x", protocol);
-	
-	if(protocol == 0x11) {
-		u16* transport_header = (u16*) skb_transport_header(skb);
-		u16 checksum = transport_header[3];
-		//printk(KERN_INFO "UDP checksum: %d", checksum);
-	}
 
-	print_raw_data(skb->data, skb->len);
+	//print_raw_data(skb->data, skb->len);
 
 	/* Ethernet padding: Disabled as quic_accel does it in hardware.
 
