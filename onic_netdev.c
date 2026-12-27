@@ -145,7 +145,7 @@ static int ioctl_read_reg(struct nfdp_dev *nfdev,
 	spin_lock_irqsave(&nfdev->lock, flags);
 	sifr->val = nfdp_read_reg(nfdev, (u32)sifr->addr);
 	spin_unlock_irqrestore(&nfdev->lock, flags);
-	pr_info("sifr->addr[%08x] sifr->val[%08x]", sifr->addr, sifr->val);
+	pr_info("sifr->addr[%08x], READ sifr->val[%08x]", sifr->addr, sifr->val);
 
 	return 0;
 }
@@ -158,7 +158,7 @@ static int ioctl_write_reg(struct nfdp_dev *nfdev,
 	spin_lock_irqsave(&nfdev->lock, flags);
 	nfdp_write_reg(nfdev, (u32)sifr->addr, (u32)sifr->val);
 	spin_unlock_irqrestore(&nfdev->lock, flags);
-	pr_info("sifr->addr[%08x] sifr->val[%08x]", sifr->addr, sifr->val);
+	pr_info("sifr->addr[%08x], WRITTEN sifr->val[%08x]", sifr->addr, sifr->val);
 
 	return 0;
 }
