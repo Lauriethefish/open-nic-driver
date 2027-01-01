@@ -208,6 +208,7 @@ static int onic_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
 	}
 
 	SET_NETDEV_DEV(netdev, &pdev->dev);
+	netdev->mtu = 8192;
 	netdev->netdev_ops = &onic_netdev_ops;
 	// NB TCP isn't supported but apparently can't support only UDP
 	netdev->hw_features = NETIF_F_IP_CSUM_BIT;
